@@ -15,6 +15,8 @@ Entries record **what changed**; the reasoning behind a decision goes in
 
 ### Added
 
+- Marketplace entry `nacel`: the Nocturne Aegis Cel illustration pipeline, listed by reference (`git-subdir` source, path `plugin`, SSH URL) from the private repository `AbyssalHelix/nacel`; nothing is vendored here. Only people with access to that repository can install it. Not yet done: a clean install from a second machine.
+
 - `dna` plugin version 0.1.1 -> 0.1.2 (save-state gaps), in both `plugin.json` and `marketplace.json`.
 
 - `save-state` step 7 gains four rules found when the Crytek domain status (25 KB) was trimmed in real use: oversized status goes verbatim to `.agents/archive/status-before-trim-<date>.md` with a "may be stale" `when:` header and the trim is reported for review; epic tables past about 25 rows archive older `done` rows; legacy status words are never dropped in a status-only pass; and when the router or INDEX alone overflows the 12 KB session-start set, report byte counts and candidates instead of cutting them.
