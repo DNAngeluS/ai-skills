@@ -9,6 +9,10 @@ Entries record **what changed**; the reasoning behind a decision goes in
 
 ## [Unreleased]
 
+### Fixed
+
+- 2026-12-20 — Changed the NACel repository URL from SSH to HTTPS because ChatGPT rejected the SSH form during marketplace import. The private repository and `plugin` subdirectory are unchanged. A successful cloud sync and a fresh local install still need verification.
+
 ### Changed
 
 - `plugins/dna/.claude-plugin/plugin.json` description now lists all ten skills instead of the original four (domain init, agentize, save state, handoff). Description only; version stays 0.1.2.

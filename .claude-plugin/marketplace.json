@@ -22,7 +22,7 @@
     },
     {
       "name": "nacel",
-      "source": { "source": "git-subdir", "url": "git@github.com:AbyssalHelix/nacel.git", "path": "plugin" },
+      "source": { "source": "git-subdir", "url": "https://github.com/AbyssalHelix/nacel.git", "path": "plugin" },
       "description": "Nocturne Aegis Cel (NACel): a production pipeline for an original anime illustration style. One entry skill, /nacel:create, plus 17 step skills. The source repository is private for now; installing needs access to it.",
       "category": "design",
       "homepage": "https://github.com/AbyssalHelix/nacel",
