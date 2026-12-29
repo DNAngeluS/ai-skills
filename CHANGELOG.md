@@ -9,6 +9,10 @@ Entries record **what changed**; the reasoning behind a decision goes in
 
 ## [Unreleased]
 
+### Fixed
+
+- 2026-12-29 — `.agents/status.md` shipped stale in the 0.2.1 commit (it still said the work was uncommitted and asked whether to commit `.gemini-plugin/`); corrected. No plugin file changed, so no version bump.
+
 ## [0.2.1] — 2026-12-29
 
 ### Added
