@@ -2,15 +2,15 @@
 # Status — 2026-12-28
 
 **Goal now:** Make the `dna` plugin provider-neutral and prove the redesigned `crew` in real use; keep the `dnangelus` marketplace (plugins `dna`, by reference `mattpocock-skills` and `nacel`) healthy.
-**Stage:** tiny · **Branch/head:** main, clean after the 0.2.0 release commit (parent cd3fa18)
+**Stage:** tiny · **Branch/head:** main @ 7cb429a, 0.2.1 changes uncommitted
 
 ## In flight
 - `crew` is `tested` (two independent runs, Claude Code and Codex, 2026-12-28). Untested parts: seats, spawned leads, an oracle that is another session, the handoff-file fallback.
 - `review-board` is `draft`: needs one independent run.
-- Cross-CLI packaging: Gemini needs a real `gemini-extension.json`; `plugins/dna/.gemini-plugin/` is excluded by this checkout's `.git/info/exclude`, so it has never been committed. Hooks are Claude-specific. No trigger evals.
+- Cross-CLI: `dna` 0.2.1 (uncommitted) adds `gemini-extension.json` and a hooks file shared by Claude Code and Gemini CLI. Tested live on Claude Code, Codex and Antigravity. Gemini CLI cannot run a model on this account, so only validation and skill discovery were checked there. Antigravity has no dna hooks yet.
 
 ## Open questions (need the user)
-1. Drop `.gemini-plugin/` and add a real Gemini extension manifest, or leave Gemini for later?
+1. `.gemini-plugin/` (Antigravity's manifest) is excluded by this checkout's `.git/info/exclude`: commit it, so others can install on Antigravity? Also: shorten skill descriptions, since Antigravity listed `crew` by name only for lack of context budget?
 2. `ship` triggered on only 2 of 5 pull-request phrasings (2026-11-02); still unchecked in a live session.
 3. Pin `mattpocock-skills` to a ref or keep tracking upstream?
 4. `plan-to-board`: dropped or moved? Nothing records where it went.

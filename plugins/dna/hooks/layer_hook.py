@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """dna layer hooks. Stdlib only, never writes, never blocks (always exit 0).
 
-  session-start  print INDEX head + status.md of the nearest node, byte-capped
+  session-start  give INDEX head + status.md of the nearest node as additional context, byte-capped
   pre-compact    remind (systemMessage) to run /dna:save-state when status is stale
 
 Only acts in nodes whose nearest AGENTS.md carries the dna:layer marker.
@@ -71,7 +71,8 @@ def main():
         b = text.encode()
         if len(b) > CAP:
             text = b[:CAP].decode("utf-8", "ignore") + "\n[truncated by dna hook]"
-        print(text)
+        # JSON form: Claude Code and Gemini CLI both read additionalContext from it.
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text}}))
     elif mode == "pre-compact" and stale(node):
         msg = ("dna: work in " + node.name + " is newer than .agents/status.md. "
                "Run /dna:save-state before clearing or compacting.")

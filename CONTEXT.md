@@ -85,6 +85,13 @@ https://github.com/DNAngeluS/ai-skills
   set; `.agents/plans/` is defined as free-form human documents. Added from three months of real
   use: ids are never reused, the epic table outranks a task card, a child's status outranks the
   domain's row. Rejected: a fifth status value for dropped tasks (a dated Decisions line is enough).
+- **2026-12-28 — Three manifests per plugin, one hooks file.** Claude Code and Codex read
+  `.claude-plugin/plugin.json`, Gemini CLI reads `gemini-extension.json`, Antigravity reads
+  `.gemini-plugin/plugin.json`. The Gemini manifest sits in `plugins/dna/` (not the repo root) so
+  the skills' relative links keep working; the cost is that Gemini installs from a clone, not from
+  the GitHub URL. Rejected: a root manifest with symlinks to `plugins/dna/skills` (Gemini copies
+  on install and `..` links would resolve to the wrong place). `hooks/hooks.json` serves Claude
+  Code and Gemini CLI together; Antigravity hooks wait until their format is verified.
 - **2026-12-28 — Skills name capabilities, not tools.** A skill says "spawn a worker", "cheap/mid/top
   tier", "ask the oracle"; `plugins/dna/references/capabilities.md` maps those to each CLI and is a
   dated snapshot (`--help` wins). The universal path is a headless CLI from the shell. Reason: the

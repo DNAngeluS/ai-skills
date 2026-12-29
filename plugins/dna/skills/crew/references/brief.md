@@ -59,7 +59,7 @@ A lead gets the same block and fields, plus:
 
 ## Closing a task without the full suite
 
-One to three short cheap agents, read-only, each reporting in the shape above:
+For work that changed files (skip it for a read-only or report-only job): one to three short cheap agents, read-only, each reporting in the shape above:
 - **Diff reader:** does the change do what the row says, and only that?
 - **Neighbours:** who else uses what was touched, and does it still work for them?
 - **User:** try the change for real, once, as a user would.

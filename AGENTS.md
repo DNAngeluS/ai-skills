@@ -20,7 +20,9 @@ index of what lives here.
 
 ```
 plugins/<prefix>/                 # prefix = domain: dna, pla, ... (khem is NOT here)
-  .claude-plugin/plugin.json
+  .claude-plugin/plugin.json      # Claude Code and Codex
+  gemini-extension.json           # Gemini CLI
+  .gemini-plugin/plugin.json      # Antigravity; keep all three versions equal
   skills/<skill-name>/
     SKILL.md        # required — frontmatter + instructions
     references/     # optional — templates, per-tool guides, long docs

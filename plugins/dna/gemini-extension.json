@@ -1,0 +1,5 @@
+{
+  "name": "dna",
+  "version": "0.2.1",
+  "description": "DNAngeluS core workflow skills: status, save-state, handoff, agentize, domain-init, plan, crew, ship, export-context, review-board."
+}

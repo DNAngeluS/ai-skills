@@ -9,6 +9,30 @@ Entries record **what changed**; the reasoning behind a decision goes in
 
 ## [Unreleased]
 
+## [0.2.1] — 2026-12-29
+
+### Added
+
+- 2026-12-29 — `plugins/dna/.gemini-plugin/plugin.json` is now in git (added with `git add -f`; this checkout's `.git/info/exclude` still lists the folder). Checked on Antigravity CLI 1.6.4: `agy plugin validate` reads it and reports 10 skills; the CLI looks for `plugin.json` at the plugin root, in `.antigravity-plugin/` or in `.gemini-plugin/`, and `.gemini-plugin/` takes precedence when a root file also exists; with only the Claude manifest present, validation fails. Not known: which of the three locations Antigravity will keep long term.
+- 2026-12-28 — `plugins/dna/gemini-extension.json`: the manifest Gemini CLI reads. `gemini extensions validate plugins/dna` passes, and after `gemini extensions link` all ten skills are listed as enabled. Installs from a clone (`link` or `install ./plugins/dna`), not from the GitHub URL, because Gemini wants the manifest at a repository root. Why it is not at the root: [CONTEXT.md](CONTEXT.md#decisions).
+- 2026-12-28 — Antigravity CLI column in `plugins/dna/references/capabilities.md`; install commands for Gemini CLI, Antigravity and Codex in `README.md`.
+
+### Changed
+
+- 2026-12-28 — `plugins/dna/hooks/hooks.json` now serves Claude Code and Gemini CLI from one file: the command resolves the plugin root from `CLAUDE_PLUGIN_ROOT` or Gemini's `${extensionPath}`, the `SessionStart` matcher is gone (Gemini matches lifecycle events by exact string, so the regex never fired there; Claude Code only has those four sources), and `PreCompress` is added beside `PreCompact`. `claude plugin validate` reports `PreCompress` as an unknown event that it ignores; that warning is expected.
+- 2026-12-28 — `layer_hook.py session-start` prints JSON (`hookSpecificOutput.additionalContext`) instead of plain text, the form both CLIs accept. Checked live on Claude Code: a headless session answered from the preloaded status with no tool call.
+- 2026-12-28 — `dna` 0.2.0 -> 0.2.1 in all three manifests and the marketplace entry.
+- 2026-12-28 — Correction to the 0.2.0 notes: `.gemini-plugin/plugin.json` is the manifest Antigravity reads, not a dead file.
+
+### Tested
+
+- 2026-12-28 — Antigravity CLI 1.6.4 (`agy`), which already had `dna` installed from this checkout. Trigger check, headless: a crew prompt loaded `crew`, a status prompt loaded `status` (and ran the validator), a near-miss loaded nothing. Full crew run on a scratch copy, auto mode, 7 minutes, 132k tokens: two workers (cheap and mid tier, both briefs carrying the ten-line block) and a top-tier oracle defined read-only; the oracle question and answer were saved under `.agents/runs/`; the orchestrator re-measured sizes and links (they match `wc -c`) and caught a quote the cheap worker had invented plus eight false broken links. A first attempt in `accept-edits` mode ended after 36 seconds when a shell command was denied. Folded in: agent scratch folders under `.agents/runs/` are the exception to the orchestrator's ownership of the layer; the closing check is for work that changed files; read-only for an oracle is checked afterwards where the runtime cannot enforce it; Antigravity's subagent and messaging tools in the capability map. Reported by the run and not acted on: Antigravity listed `crew` by name only, because the skill descriptions did not fit its context budget.
+
+### Not done
+
+- Gemini CLI could not run a model on the owner's account ("client is no longer supported", migrate to Antigravity), so on Gemini only validation and skill discovery were checked; its hooks have never fired.
+- Antigravity loads no dna hooks: it reads a root `hooks.json` in the Agent Plugins format, which was not verified, so none was written.
+
 ## [0.2.0] — 2026-12-28
 
 ### Fixed

@@ -41,6 +41,15 @@ with workers and a read-only oracle, on any agent CLI), `/dna:ship`, `/dna:expor
 
 # or try the plugin straight from a checkout
 claude --plugin-dir plugins/dna
+
+# Gemini CLI: from a clone of this repo (the manifest is plugins/dna/gemini-extension.json)
+gemini extensions link plugins/dna        # or: gemini extensions install ./plugins/dna
+
+# Antigravity: reads plugins/dna/.gemini-plugin/plugin.json
+agy plugin validate plugins/dna            # then install with `agy plugin` (see `agy plugin help`)
+
+# Codex: add this repo as a plugin marketplace, then
+codex plugin add dna@dnangelus
 ```
 
 Then describe your task normally: a well-written skill triggers on its own, or call it as

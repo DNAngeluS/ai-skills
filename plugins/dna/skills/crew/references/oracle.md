@@ -12,7 +12,7 @@ Use the first that exists:
 3. **A fresh-context agent** on the top tier in this runtime.
 4. **None reachable:** write the same question to `.agents/handoffs/to-oracle-<yyyy-mm-dd>-<topic>.md`, tell the user it is waiting, and carry on with what does not depend on the answer.
 
-The oracle never has the asker's conversation. It reads files.
+The oracle never has the asker's conversation. It reads files. Where the runtime cannot give an agent shell access without write access, read-only is a rule in the question, and the asker checks afterwards (`git status`, file times) that nothing was touched.
 
 ## When to ask
 

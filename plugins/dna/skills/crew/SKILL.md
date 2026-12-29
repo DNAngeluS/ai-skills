@@ -13,7 +13,7 @@ On invocation say the mode is on in one line and carry on. Find out what this ru
 
 | Role | What it is | Owns |
 |---|---|---|
-| **Orchestrator** | this session | Decisions with the user, the plan, verification of what it relays, every write to this node's layer (`AGENTS.md`, `.agents/`, `.memory/`), the final answer |
+| **Orchestrator** | this session | Decisions with the user, the plan, verification of what it relays, every write to this node's layer (`AGENTS.md`, `.agents/`, `.memory/`) except each agent's own scratch folder under `.agents/runs/`, the final answer |
 | **Seat** (optional) | a long-lived session working one node or area | A named area nobody else edits, its own work list (the epic's task table), its own state (`.agents/status.md`) and resume file (the living handoff) |
 | **Lead** (optional) | an agent spawned for one sub-problem | That sub-problem **and its verification**: it briefs workers, checks them, and returns one verified result |
 | **Worker** | a short-lived agent on the cheapest tier that fits | One row of work, inside the write scope its brief names |

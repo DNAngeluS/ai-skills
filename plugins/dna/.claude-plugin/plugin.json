@@ -1,7 +1,7 @@
 {
   "name": "dna",
   "description": "DNAngeluS core workflow skills: status, save-state, handoff, agentize, domain-init, plan, crew, ship, export-context, review-board.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": { "name": "DNAngeluS", "url": "https://github.com/DNAngeluS" },
   "homepage": "https://github.com/DNAngeluS/ai-skills",
   "repository": "https://github.com/DNAngeluS/ai-skills",
