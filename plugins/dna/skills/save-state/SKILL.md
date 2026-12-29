@@ -12,7 +12,7 @@ Turn the session's results into durable files, in the places the layer contract 
 - **Write directly, in one consistent form.** No propose-then-apply step. Safety comes from the fixed layout and from git: the diff you show at the end is the undo path.
 - **State is overwritten, history is not duplicated.** `status.md` and living handoffs are rewritten whole. What happened goes to git, the epic, or a dated decision, never into an ever-growing status file.
 - **Only write what you can ground.** Use the conversation, `git status`, `git diff --stat` and `git log` since the status file's date. Do not invent progress. If something is unclear (did that experiment pass? is that decision final?), ask once, batched, before writing.
-- **Stay in your node.** Write only to this node's `AGENTS.md`, `.agents/` and `.memory/`. Never into a child's or sibling's layer. A domain session updates its one row for a child; the child's own session updates the child's files.
+- **Stay in your node.** Write only to this node's `AGENTS.md`, `.agents/` and `.memory/`. Never into a child's or sibling's layer; the one exception is a directional handoff file placed in the receiver's `.agents/handoffs/`. A domain session updates its one row for a child; the child's own session updates the child's files.
 - **Edit what the session touched, flag the rest.** Dated facts in sections you did not work on may be stale; leave them and mention it. Rewrite only text the session directly contradicts. Leave links to files that do not exist alone.
 
 ## Quick path (tiny node: only `AGENTS.md` + `.agents/status.md`, or `status.md` missing)
@@ -25,7 +25,7 @@ Turn the session's results into durable files, in the places the layer contract 
 
 1. **Resolve the node** (nearest ancestor with `AGENTS.md`, or the one the user names) and its stage: tiny, standard, mature, domain.
 2. **Read before writing:** `.agents/status.md`, the active epic and its living handoff if they exist. Date: use `date +%F`, unless the user stated a date, which wins.
-3. **Run the validator first** to see headroom and pre-existing problems: `python3 -I ../../scripts/validate_layer.py <node>` (path relative to this skill's directory; skip if not reachable).
+3. **Run the validator first** to see headroom and pre-existing problems: `python3 -I ../../scripts/validate_layer.py <node>` (path relative to this skill's directory; if it cannot run, use [manual-checks.md](../../references/manual-checks.md)).
 4. **Collect the facts of the session:** what was done (with commit hashes), what is in progress and its exact next step, what is blocked and by what, decisions made and why, open questions for the user, anything learned that will stay true.
 5. **Route each fact** with [references/routing.md](references/routing.md). Short version: current state → `status.md`; progress on planned work → the epic's Now/Next/Blocked and task-table rows (use `todo|in-progress|blocked|done`, and normalise a free-text status word such as "drafted" in any header you rewrite); how to resume → the epic's living handoff (overwrite); a message to another node → a directional handoff in the *receiver's* `.agents/handoffs/`; a decision → `DEC-<nn>-<slug>.md`, or in a node without `.memory/` a dated line under a `## Decisions` section of the epic; a durable fact → a card (mature+ only); a new durable file → one line in the nearest index.
    - Update an epic's task-table row even if its `TASK-*.md` card does not exist; create a card only when a task is being briefed for delegation.

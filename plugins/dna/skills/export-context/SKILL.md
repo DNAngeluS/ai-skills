@@ -1,6 +1,6 @@
 ---
 name: export-context
-description: Build a portable briefing from a project's current state to paste into an external chat (Grok, ChatGPT, Gemini web, a colleague): what the project is, where it stands, the question being asked, and the few facts the other side needs. Strips secrets always and, for sensitive nodes, shows an outline and waits for approval before producing text. Prints it in chat; saves only when asked. Use whenever the user says "create a context md to throw into a conversation", "export the context", "brief another model", "I want to ask Grok/ChatGPT about this", "summarize this project for an external chat", "contexto para pegar en otro chat", "armá un resumen para pasarle a otro modelo".
+description: 'Build a portable briefing from a project''s current state to paste into an external chat (Grok, ChatGPT, Gemini web, a colleague): what the project is, where it stands, the question being asked, and the few facts the other side needs. Strips secrets always and, for sensitive nodes, shows an outline and waits for approval before producing text. Prints it in chat; saves only when asked. Use whenever the user says "create a context md to throw into a conversation", "export the context", "brief another model", "I want to ask Grok/ChatGPT about this", "summarize this project for an external chat", "contexto para pegar en otro chat", "armá un resumen para pasarle a otro modelo".'
 ---
 
 # export-context

@@ -17,6 +17,7 @@ dependencies. The agent reads it when the task matches, and ignores it otherwise
 | [ROADMAP.md](ROADMAP.md) | What is built and what is queued |
 | `.claude-plugin/marketplace.json` | The `dnangelus` marketplace manifest |
 | `plugins/dna/` | The `dna` plugin: `skills/`, `hooks/`, `references/layer-contract.md`, `scripts/validate_layer.py` |
+| `scripts/check_repo.py` | Self-check for this repo (frontmatter, versions, links, index) |
 
 The current list of skills, with status and purpose, is the index table in
 **[CONTEXT.md](CONTEXT.md#skill-index)**.
@@ -26,7 +27,9 @@ The current list of skills, with status and purpose, is the index table in
 `dna` gives a project or a folder of projects a small, predictable agent context layer
 (`AGENTS.md` router, `.agents/status.md`, optional epics, handoffs and `.memory/`) so a new
 session resumes from files, not chat. Skills: `/dna:status`, `/dna:save-state`, `/dna:handoff`,
-`/dna:agentize`, `/dna:domain-init`. Hooks are opt-in: they act only where `AGENTS.md` carries
+`/dna:agentize`, `/dna:domain-init`, `/dna:plan`. Around the layer: `/dna:crew` (orchestrated work
+with workers and a read-only oracle, on any agent CLI), `/dna:ship`, `/dna:export-context`,
+`/dna:review-board`. Hooks are opt-in: they act only where `AGENTS.md` carries
 `<!-- dna:layer v1 -->`. The rules are in [the layer contract](plugins/dna/references/layer-contract.md).
 
 ## Using it
@@ -41,8 +44,10 @@ claude --plugin-dir plugins/dna
 ```
 
 Then describe your task normally: a well-written skill triggers on its own, or call it as
-`/dna:<skill>`. Other agents: the `SKILL.md` files are plain Markdown with YAML frontmatter,
-so copy or symlink a skill directory into whatever path that tool reads.
+`/dna:<skill>`. Other agents: the `SKILL.md` files are plain Markdown with YAML frontmatter.
+The skills share files under `plugins/dna/references/` and `scripts/`, so install the whole
+`plugins/dna/` directory (Codex reads this marketplace as is), not a single skill. What each CLI
+can do is in [capabilities.md](plugins/dna/references/capabilities.md).
 
 ## Adding a skill
 

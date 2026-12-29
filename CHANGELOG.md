@@ -9,26 +9,62 @@ Entries record **what changed**; the reasoning behind a decision goes in
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-28
+
 ### Fixed
+
+- 2026-12-28 — Layer contract brought in line with the tested skills: the `agentize` write rule describes archive-verbatim instead of `git mv` plus an undo script; the never-implemented "routes point at archive or runs" warning is removed; `.agents/exports/` is in the file set; `.agents/plans/` is defined; the intro names every skill that touches the layer. Why: [CONTEXT.md](CONTEXT.md#decisions).
+- 2026-12-28 — Validator: the 6 KB `AGENTS.md` warning now applies to tiny nodes only (it fired on standard nodes, which are allowed 8 KB).
+- 2026-12-28 — Stale repo docs: `.agents/status.md` rewritten for the current state; `CONTEXT.md` skill path, plugin list, a late-recorded decision for `nacel`, and the "Candidates to migrate" section (both candidates are gone from user scope); `AGENTS.md` and `README.md` no longer describe installing a single skill by symlink; this changelog now has dated sections for 0.1.0, 0.1.1 and 0.1.2, cut at the existing version-bump entries (no entry text changed).
+- 2026-12-28 — Small skill fixes: `plan` no longer marks a dropped task `blocked`; `domain-init` no longer says "in this repo"; `save-state` names the directional handoff as the one write outside its node; `handoff` states when a file is `to-` and when `from-`; `status` reuses text a session-start hook already printed.
+
+- 2026-12-28 — Quoted the `description:` frontmatter in eight `dna` skills (agentize, crew, domain-init, export-context, handoff, plan, review-board, ship). The unquoted text contained `: `, which strict YAML parsers reject ("mapping values are not allowed here"); Claude Code loaded it anyway, other providers may not. Text is unchanged, only single-quoted. `save-state` and `status` already parsed and were left as they were. All ten now pass `yaml.safe_load`; `claude plugin validate` passes. No version bump yet.
 
 - 2026-12-20 — Changed the NACel repository URL from SSH to HTTPS because ChatGPT rejected the SSH form during marketplace import. The private repository and `plugin` subdirectory are unchanged. A successful cloud sync and a fresh local install still need verification.
 
 ### Changed
 
+- 2026-12-28 — `dna:crew` independent runs, findings folded in, status `tested`. Trigger check with `claude -p --plugin-dir`: 5 of 5 natural phrasings (English and Spanish, including "ask the oracle") loaded `dna:crew`; "review this plan" loaded `review-board`; two near-misses loaded nothing. Run 1, Claude Code headless on a scratch copy: one cheap worker (inventory), one mid worker (deletion candidates with dependents), a fresh top-tier agent as oracle; both worker briefs carried the ten-line block, private scratch folders and a "not checked" part; the oracle returned CHANGES with one blocking point that the orchestrator checked and applied; byte counts matched `wc -c` on all ten skills; about 4.5 minutes, 5.64 USD. Run 2, Codex CLI 0.179 given only the SKILL.md path: followed the mode, degraded correctly when its sandbox mounted `.agents/` read-only and delivered the report inline; same byte counts; 41k tokens. Folded in: a refused permission, denied tool or read-only mount is a limit to step down from, never to work around; "row" is defined; one-script work is not delegated; small tasks skip the mode but bulk reading still earns a worker; orders between sessions live in files while a worker brief may live in its message; a second-family oracle is an outward action; what to send when the artefact is your own proposal; wait for the oracle only when its verdict is the only next step; save a hard-to-undo verdict under `.agents/runs/`; tiers for in-process subagents. Not tested: seats and spawned leads (neither task needed one), an oracle that is another session, the handoff-file fallback, Gemini, Grok and opencode. `review-board` stays `draft`.
+- 2026-12-28 — `.gitignore` excludes `.agents/runs/` (run evidence).
+
+- 2026-12-28 — `dna:crew` rewritten as a provider-neutral divide-and-conquer mode (status back to `draft`: no independent run yet). Roles by ownership: orchestrator, optional seat or spawned lead (a lead must own verification; one that only relays is forbidden), one-row workers, read-only oracle. The `advisor` tool, model names and the opening tool ritual are gone; tiers are cheap / mid / top. New rules from real use: verify numbers and safety claims first, write scopes and private scratch folders, one row per worker, nobody waits for the orchestrator on ordinary work, idle check, burst budget, a blocking variant where the runtime sends no completion notice. New references: `crew/references/brief.md` (ten-line block pasted into every brief, brief fields, five-part report with a mandatory "not checked", lead brief, closing check) and `crew/references/oracle.md` (who can be the oracle, when to ask, question and answer formats, handoff-file fallback, how to answer when this session is the oracle). Why: [CONTEXT.md](CONTEXT.md#decisions).
+- 2026-12-28 — `dna:review-board` uses the oracle instead of the advisor, names tiers instead of the Agent tool, and asks reviewers for a "not checked" line. Status back to `draft`.
+- 2026-12-28 — Every skill that runs `validate_layer.py` (status, save-state, agentize, adopt mode, domain-init, plan) now points to the manual checks when Python cannot run, instead of "skip if unreachable".
+- 2026-12-28 — `dna` 0.1.2 -> 0.2.0 in `plugin.json`, `.gemini-plugin/plugin.json` and `marketplace.json`; the Gemini manifest and the marketplace entry now describe all ten skills.
+- 2026-12-28 — `AGENTS.md` asks for `scripts/check_repo.py` (or its manual equivalent) before finishing; `CONTEXT.md` records the three decisions behind this change.
+
 - `plugins/dna/.claude-plugin/plugin.json` description now lists all ten skills instead of the original four (domain init, agentize, save state, handoff). Description only; version stays 0.1.2.
 
 ### Added
 
+- 2026-12-28 — Contract rules from long real use: an id is never reused, the epic table outranks a task card, a child's `status.md` outranks the domain's row, a generated file has one source, and how a crew seat maps onto node files. Validator warns on a task id in two table rows and on a card whose status differs from its epic row (one such warning on the Crytek domain, read-only run). Not done: `save-state` step 7 still carries its four case rules inline; hook staleness still ignores committed work; third-party `mattpocock-skills` is still unpinned.
+
+- 2026-12-28 — `plugins/dna/references/capabilities.md`: capability map per agent CLI (Claude Code, Codex, Gemini CLI, Grok Build, opencode), checked against each `--help` on this date, with "not checked" cells and what to do when a capability is missing.
+- 2026-12-28 — `plugins/dna/references/manual-checks.md`: shell-only equivalents of `validate_layer.py`, the hooks and `check_repo.py`, for environments where Python is missing or not allowed.
+- 2026-12-28 — `scripts/check_repo.py` (stdlib, read-only): frontmatter that a strict YAML parser would reject, name and length limits, equal versions across manifests, relative links under `plugins/`, the `CONTEXT.md` skill index, and a warning when changes lack a changelog entry. Run against the tree before the frontmatter fix, it reports the eight broken skills. Not done: Gemini still needs a real `gemini-extension.json` (`.gemini-plugin/` is not read by Gemini CLI 0.49); hooks are still Claude-specific; no trigger evals; the crew redesign has had no independent run on any CLI.
+
 - Marketplace entry `nacel`: the Nocturne Aegis Cel illustration pipeline, listed by reference (`git-subdir` source, path `plugin`, SSH URL) from the private repository `AbyssalHelix/nacel`; nothing is vendored here. Only people with access to that repository can install it. Not yet done: a clean install from a second machine.
+
+## [0.1.2] — 2026-11-02
+
+### Changed
 
 - `dna` plugin version 0.1.1 -> 0.1.2 (save-state gaps), in both `plugin.json` and `marketplace.json`.
 
 - `save-state` step 7 gains four rules found when the Crytek domain status (25 KB) was trimmed in real use: oversized status goes verbatim to `.agents/archive/status-before-trim-<date>.md` with a "may be stale" `when:` header and the trim is reported for review; epic tables past about 25 rows archive older `done` rows; legacy status words are never dropped in a status-only pass; and when the router or INDEX alone overflows the 12 KB session-start set, report byte counts and candidates instead of cutting them.
 
+## [0.1.1] — 2026-11-02
+
+### Changed
+
 - `dna` plugin version 0.1.0 -> 0.1.1 (adopt mode, validator status fix), in both `plugin.json` and `marketplace.json`.
 
 - Adopt mode for `agentize` and `domain-init` (`agentize/references/adopt.md`): a node that already has `.agents/status.md` gets the `dna:layer` marker, a missing `.memory/INDEX.md` (generator-owned shards listed, never edited) and a CLAUDE.md pointer; no content is rewritten and oversized status is left to `save-state`. Previously both skills stopped at step 1. Found by running domain-init on Crytek (25 KB status). Independent adopt runs on scratch copies of FirstPersonShooter and the Crytek domain level (originals read-only): only the marker line and the index/pointer files differed, the index named the real generator (`crytek_index.py`), and findings were folded in (every `.md` file needs its own index row, never replace an existing INDEX, partial generator ownership, case-collision with `index.json`, pointer test, no-child-table and symlink/worktree reporting, session-start budget effect).
 - Validator status check reads only the `**Status:**` value, ignores prose, treats known legacy words (drafted, planned, open, fixed, superseded, ...) as WARN instead of FAIL, and accepts a trailing date. Crytek FAILs 57 -> 41 with 9 WARNs, all remaining FAILs genuine size or header problems.
+
+## [0.1.0] — 2026-11-02
+
+### Added
 
 - `dna` plugin version 0.0.1 -> 0.1.0: ten skills (status, save-state, handoff, agentize, domain-init, crew, ship, plan, export-context, review-board) plus opt-in hooks. Installed plugins only update when this number changes, so bump it on each release. Bumped in both `plugin.json` and the `marketplace.json` entry; keep them equal.
 

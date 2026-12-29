@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Deliver a git change cleanly: stage only what belongs, write a detailed commit message with the changelog entry the repo requires, and, only when explicitly asked, push, open a pull request, merge, and clean up after the merge. Use for any git delivery step (commit, push, PR, merge, post-merge cleanup) in a repository, e.g. "ship it", "commit this", "commit and push", "open a pull request", "create the PR", "it's merged, clean up", "hacé el commit", "subí los cambios".
+description: 'Deliver a git change cleanly: stage only what belongs, write a detailed commit message with the changelog entry the repo requires, and, only when explicitly asked, push, open a pull request, merge, and clean up after the merge. Use for any git delivery step (commit, push, PR, merge, post-merge cleanup) in a repository, e.g. "ship it", "commit this", "commit and push", "open a pull request", "create the PR", "it''s merged, clean up", "hacé el commit", "subí los cambios".'
 ---
 
 # ship

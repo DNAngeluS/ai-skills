@@ -1,16 +1,22 @@
 <!-- when: start of any session in ai-skills; the current state, overwritten each save -->
-# Status — 2026-11-02
+# Status — 2026-12-28
 
-**Goal now:** Maintain the `dnangelus` marketplace and its `dna` plugin (agent context layer: skills, hooks, contract). The roadmap build order is complete; the work now is real use and fixing what use reveals.
-**Stage:** tiny · **Branch/head:** main @ c2285d4, clean after the next commit
+**Goal now:** Make the `dna` plugin provider-neutral and prove the redesigned `crew` in real use; keep the `dnangelus` marketplace (plugins `dna`, by reference `mattpocock-skills` and `nacel`) healthy.
+**Stage:** tiny · **Branch/head:** main, clean after the 0.2.0 release commit (parent cd3fa18)
+
+## In flight
+- `crew` is `tested` (two independent runs, Claude Code and Codex, 2026-12-28). Untested parts: seats, spawned leads, an oracle that is another session, the handoff-file fallback.
+- `review-board` is `draft`: needs one independent run.
+- Cross-CLI packaging: Gemini needs a real `gemini-extension.json`; `plugins/dna/.gemini-plugin/` is excluded by this checkout's `.git/info/exclude`, so it has never been committed. Hooks are Claude-specific. No trigger evals.
 
 ## Open questions (need the user)
-1. `ship` triggers on only 2 of 5 pull-request phrasings; check in a live session whether it needs a stronger description.
-2. The `crew` advisor fallback (fresh worker as reviewer when no advisor tool exists) is untested.
-3. Add `<!-- dna:layer v1 -->` to the `AGENTS.md` of Crytek, AI and other layers so the hooks act there (done for this repo). Nothing has been run against the real Crytek layers yet.
+1. Drop `.gemini-plugin/` and add a real Gemini extension manifest, or leave Gemini for later?
+2. `ship` triggered on only 2 of 5 pull-request phrasings (2026-11-02); still unchecked in a live session.
+3. Pin `mattpocock-skills` to a ref or keep tracking upstream?
+4. `plan-to-board`: dropped or moved? Nothing records where it went.
+5. From the crew run: trim `ROADMAP.md` (all ten queued skills exist) and decide whether `package.json` is still wanted.
 
-## Last session (2026-11-02)
-- Built and pushed all skills: status, save-state, handoff (454fa78, 727e495), agentize (2290a28), domain-init (f83c264), opt-in hooks (00443b0), crew (dce2fb7, 2225c3f), ship/plan/export-context/review-board (c2285d4).
-- Each skill had at least one independent run on scratch copies; the CONTEXT.md index marks them `tested`. None is `stable` yet (needs real use).
-- First real use: `/dna:status` and `/dna:save-state` run on this repo (from a stale `dna@synced` copy of the plugin; the real `dna@dnangelus` marketplace install was done afterwards).
-- Added the hook marker to this repo's AGENTS.md and trimmed CLAUDE.md to clear the validator.
+## Last session (2026-12-28)
+- Quoted the frontmatter of eight skills; added `scripts/check_repo.py` and `plugins/dna/references/manual-checks.md` as its no-Python fallback.
+- Rewrote `crew` (orchestrator, seats/leads that own verification, one-row workers, read-only oracle) with `brief.md`, `oracle.md` and a per-CLI `capabilities.md`, from the learnings of a domain that ran crew for three months.
+- Reconciled the layer contract and validator with the skills and brought the root docs up to date. Ran `crew` independently on two CLIs and folded the findings in.

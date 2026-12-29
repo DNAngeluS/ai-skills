@@ -26,6 +26,6 @@ Read first: [epic](../epics/EPIC-<slug>.md)
 ## I did not do
 - <what is left alone and why>
 ## Reply
-<where to answer: a `from-` note in my `.agents/handoffs/`, or "none needed">
+<where to answer: a directional note in my `.agents/handoffs/`, or "none needed">
 ```
 Receiver: after acting, `git mv` this file to `.agents/archive/`.

@@ -6,3 +6,6 @@ skills-lock.json
 # Python
 __pycache__/
 *.pyc
+
+# Run evidence (logs, transcripts); referenced by path, never committed
+.agents/runs/

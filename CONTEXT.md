@@ -74,9 +74,38 @@ https://github.com/DNAngeluS/ai-skills
   and shows the diff, and commits (layer files only) when the prompt says so. `status` is strictly
   read-only and reports staleness instead of fixing it.
 
+- **2026-12-14 — `nacel` is listed by reference from a private repo** (recorded 2026-12-28 from the
+  changelog). The marketplace is public; the plugin's source is not, so only people with access to
+  `AbyssalHelix/nacel` can install it. Nothing of it is vendored here and its skills are not in the
+  index below, which covers only skills whose files live in this repo.
+- **2026-12-28 — Contract reconciled with the skills, in the skills' favour.** Where they disagreed
+  the skills had been tested and the contract had not: the `agentize` write rule now describes
+  archive-verbatim (not `git mv` plus an undo script); the unimplemented "routes point at archive"
+  warning is dropped because `agentize` routes there on purpose; `.agents/exports/` joins the file
+  set; `.agents/plans/` is defined as free-form human documents. Added from three months of real
+  use: ids are never reused, the epic table outranks a task card, a child's status outranks the
+  domain's row. Rejected: a fifth status value for dropped tasks (a dated Decisions line is enough).
+- **2026-12-28 — Skills name capabilities, not tools.** A skill says "spawn a worker", "cheap/mid/top
+  tier", "ask the oracle"; `plugins/dna/references/capabilities.md` maps those to each CLI and is a
+  dated snapshot (`--help` wins). The universal path is a headless CLI from the shell. Reason: the
+  plugin had become Claude-specific (the `advisor` tool, the Agent tool, model names), and `advisor`
+  is being retired.
+- **2026-12-28 — crew redesigned around ownership.** Orchestrator, optional seat (a long-lived
+  session owning an area) or spawned lead (owns a sub-problem *and its verification*), one-row
+  workers, read-only oracle. Source: the learnings of a domain that ran crew for three months
+  (accident-derived rules). Rejected: a mandatory three-level tree (a lead that only relays loses
+  detail twice; the planner becomes the bottleneck); consulting the oracle before every approach
+  (noise on small and read-only work). Seats use the files the layer contract already has (epic
+  table = work list, `status.md` = open items, living handoff = resume file), so the contract did
+  not change.
+- **2026-12-28 — One self-check script is allowed, with a manual fallback.** `scripts/check_repo.py`
+  (stdlib, read-only) is the exception to "Markdown by intent", approved by the owner. Every place
+  that runs a dna script must name `plugins/dna/references/manual-checks.md` for environments where
+  Python cannot run.
+
 ## Skill index
 
-Skills live in `skills/<name>/`. Keep this table in sync — adding a skill without indexing it
+Skills live in `plugins/<prefix>/skills/<name>/`. Keep this table in sync — adding a skill without indexing it
 here counts as an incomplete change.
 
 | Skill | Status | Purpose | Requires |
@@ -86,13 +115,13 @@ here counts as an incomplete change.
 | `dna:handoff` | tested | Write/consume living and directional handoffs in `.agents/handoffs/`; single writer, receiver archives (`plugins/dna/skills/handoff`) | layer contract |
 | `dna:agentize` | tested | Add the tiny layer to an existing project: router AGENTS.md (original archived), CLAUDE.md pointer, seeded status (`plugins/dna/skills/agentize`) | layer contract |
 | `dna:domain-init` | tested | Domain layer for a folder of projects: status table, child cards, index; read-only on children (`plugins/dna/skills/domain-init`) | layer contract, agentize |
-| `dna:crew` | tested | Session operating mode: operator verifies, advisor at fixed points, cheap workers on bounded jobs (`plugins/dna/skills/crew`) | none |
+| `dna:crew` | tested | Divide-and-conquer mode for any agent CLI: orchestrator, optional seats/leads that own verification, one-row workers, read-only oracle with a file fallback (`plugins/dna/skills/crew`) | `references/capabilities.md` |
 | `dna:ship` | tested | Commit (detailed, changelog included); push/PR/merge/cleanup only on explicit word (`plugins/dna/skills/ship`) | none |
 | `dna:plan` | tested | Draft-first POC plan: epic + task table, cards only when delegating (`plugins/dna/skills/plan`) | layer contract |
 | `dna:export-context` | tested | Portable briefing for an external chat; secrets stripped, sensitive nodes need outline OK (`plugins/dna/skills/export-context`) | none |
-| `dna:review-board` | tested | Plan/design review by advisor + cheap lens reviewers, one ranked verdict (`plugins/dna/skills/review-board`) | crew |
+| `dna:review-board` | draft | Plan/design review by cheap lens reviewers + the oracle, one ranked verdict (`plugins/dna/skills/review-board`) | crew |
 
-Build order for the rest: [ROADMAP.md](ROADMAP.md). Plugins: `dna`, ext `mattpocock-skills`.
+Build order for the rest: [ROADMAP.md](ROADMAP.md). Plugins: `dna`; listed by reference: `mattpocock-skills` (third party), `nacel` (own, hosted in `AbyssalHelix/nacel`, private).
 
 **Status values:** `draft` (written and trigger-checked), `tested` (independent run done and its
 findings folded in), `stable` (used on real work several times with no fixes needed), `archived`
@@ -100,15 +129,9 @@ findings folded in), `stable` (used on real work several times with no fixes nee
 
 ## Candidates to migrate
 
-Skills currently living only at user scope (`~/.claude/skills/`) that belong here:
-
-- `khem-project-docs` — generates Khem Labs ProjectContext / MarketingContext docs from a
-  codebase. Has `references/` templates. **Contains client-facing framing — scrub any client
-  names before committing** (see the no-secrets rule in AGENTS.md).
-- `plan-to-board` — turns a project's plan/task docs into an Epics→Stories board in
-  Jira/Linear/Asana. Has `references/jira.md` and `evals/evals.json`.
-
-`plan-to-board-workspace/` at user scope is eval scratch output, not a skill — do not migrate.
+None open. `khem-project-docs` went to the khem marketplace (`khem:khem-project-docs`), in line with
+"Khem stays out". `plan-to-board` is no longer at user scope (`~/.claude/skills/` holds only
+`find-skills` and `synced` as of 2026-12-28); whether it was dropped or moved is not recorded.
 
 ## Open questions
 

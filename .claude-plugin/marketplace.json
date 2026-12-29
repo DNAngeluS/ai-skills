@@ -7,8 +7,8 @@
     {
       "name": "dna",
       "source": "./plugins/dna",
-      "description": "Core workflow: init a domain, agentize a project, save/refresh state, hand off between sessions. Skills are invoked as /dna:<skill>.",
-      "version": "0.1.2",
+      "description": "Core workflow: agent context layer (status, save-state, handoff, agentize, domain-init, plan), crew mode for orchestrated work on any agent CLI, ship, export-context, review-board. Skills are invoked as /dna:<skill>.",
+      "version": "0.2.0",
       "category": "productivity",
       "tags": ["agents", "context-engineering", "handoff", "state"]
     },

@@ -33,6 +33,7 @@ NAMING = {
 DIRECTIONAL = re.compile(r"^(to|from)-.*?(\d{4}-\d{2}-\d{2})")
 STATUS_OK = {"todo", "in-progress", "blocked", "done"}
 STATUS_LEGACY = {"drafted", "draft", "planned", "open", "fixed", "superseded", "in-flight", "in-review", "active", "parked", "closed", "complete", "completed", "wip", "pending", "not-started", "started", "ready"}
+ROW = re.compile(r"^\|\s*`?(TASK-[a-z0-9-]+-\d{2,})`?\s*\|[^|\n]*\|\s*`?([A-Za-z-]+)`?\s*\|", re.M)
 WHEN = re.compile(r"^\s*<!--\s*when:", re.I)
 
 
@@ -76,8 +77,9 @@ def check(root, r):
             r.fail(rel, f"{size(p)} bytes, budget {limit}")
 
     has_memory = (root / ".memory").is_dir()
-    if agents.is_file() and not has_memory and size(agents) > TINY_AGENTS:
-        r.warn("AGENTS.md", f"{size(agents)} bytes without .memory/: outgrown tiny stage (budget {TINY_AGENTS})")
+    tiny = not has_memory and not any((root / ".agents" / d).is_dir() for d in ("epics", "tasks", "handoffs"))
+    if agents.is_file() and tiny and size(agents) > TINY_AGENTS:
+        r.warn("AGENTS.md", f"{size(agents)} bytes in a tiny node: outgrown tiny stage (budget {TINY_AGENTS})")
 
     for rel, limit in DIR_BUDGET.items():
         for p in md_files(root / rel):
@@ -117,6 +119,18 @@ def check(root, r):
                 continue  # prose, not a status token
             tok = "-".join(words)
             r.fail(p.relative_to(root), f"status '{tok}' not in {sorted(STATUS_OK)}")
+
+    rows = {}
+    for p in md_files(root / ".agents/epics"):
+        for tid, st in ROW.findall(p.read_text(encoding="utf-8", errors="replace")):
+            if tid in rows:
+                r.warn(p.relative_to(root), f"task id {tid} appears in more than one table row; ids are never reused")
+            rows[tid] = st.lower()
+    for p in md_files(root / ".agents/tasks"):
+        m = re.search(r"\*\*Status:\*\*[ \t]*`?([a-z-]+)", p.read_text(encoding="utf-8", errors="replace"))
+        row = rows.get(p.stem)
+        if m and row and m.group(1) in STATUS_OK and row in STATUS_OK and m.group(1) != row:
+            r.warn(p.relative_to(root), f"card says '{m.group(1)}', epic row says '{row}'; the epic table wins")
 
     index = root / ".memory/INDEX.md"
     if has_memory and not index.is_file():

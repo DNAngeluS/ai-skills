@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Write or consume a handoff inside the project's agent context layer (.agents/handoffs/): a self-contained note between sessions or between a parent domain and a child project, so the receiver can act with none of the sender's context. Use when the user says "write a handoff", "hand this off to the engine/backend/child session", "leave a note for the other session", "to-<project> note", "tell the parent/child session", "update the handoff for this epic", "read the handoffs the parent created", "check my handoffs", "process the handoff", "/rc independent agent", "pasale esto a la otra sesión", "leé los handoffs". Enforces one writer per file and archives a handoff once the receiver has acted on it. For saving the whole session state use save-state instead.
+description: 'Write or consume a handoff inside the project''s agent context layer (.agents/handoffs/): a self-contained note between sessions or between a parent domain and a child project, so the receiver can act with none of the sender''s context. Use when the user says "write a handoff", "hand this off to the engine/backend/child session", "leave a note for the other session", "to-<project> note", "tell the parent/child session", "update the handoff for this epic", "read the handoffs the parent created", "check my handoffs", "process the handoff", "/rc independent agent", "pasale esto a la otra sesión", "leé los handoffs". Enforces one writer per file and archives a handoff once the receiver has acted on it. For saving the whole session state use save-state instead.'
 ---
 
 # handoff
@@ -24,7 +24,7 @@ Two sessions editing the same file overwrite each other, and a note that assumes
 
 ## Mode 2: write a directional handoff (tell another node)
 
-1. Identify the receiver (child, parent, sibling) and find its directory; `<receiver>` in the filename is that directory's name. If the receiver has no `.agents/` yet, create `.agents/handoffs/` only and tell the user the node still lacks the layer's `status.md`. Create the file in **its** `.agents/handoffs/`, named `to-<receiver>-<date>-<topic>.md` (or `from-<sender>-…` when the receiver is the parent being told). Date: `date +%F`.
+1. Identify the receiver (child, parent, sibling) and find its directory; `<receiver>` in the filename is that directory's name. If the receiver has no `.agents/` yet, create `.agents/handoffs/` only and tell the user the node still lacks the layer's `status.md`. Create the file in **its** `.agents/handoffs/`, named `to-<receiver>-<date>-<topic>.md` when you write down to a child or across to a sibling, and `from-<sender>-<date>-<topic>.md` when you write up to a parent (a parent hears from many children, so the sender's name is what tells the files apart). Date: `date +%F`.
 2. Make it self-contained with the directional template: why you are writing, evidence (commands, paths, hashes, absolute dates), what the receiver should do, what you did NOT do, how you will know it worked. Write it as if the receiver has never seen this conversation.
 3. Ground every claim in a file, command output or commit. Label anything unverified as such. No secret values.
 4. Stay in your lane: do not edit anything else in the receiver's layer. Optionally add one pointer line under "Blocked" (or "In flight") in your own `status.md`: "waiting on <receiver>: <file>".

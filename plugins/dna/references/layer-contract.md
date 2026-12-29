@@ -2,9 +2,11 @@
 # dna layer contract
 
 One layout that scales from a 50-line POC to a multi-project domain, and keeps every agent's
-session-start cost small and predictable. Skills (`status`, `save-state`, `handoff`, `domain-init`,
-`agentize`) and hooks implement this; none of them invents files outside it.
-Check a tree with `python3 -I plugins/dna/scripts/validate_layer.py <dir>`.
+session-start cost small and predictable. Every dna skill that reads or writes the layer (`status`, `save-state`, `handoff`, `plan`,
+`agentize`, `domain-init`, `export-context`, `crew`) and the hooks implement this; none of them
+invents files outside it.
+Check a tree with `python3 -I plugins/dna/scripts/validate_layer.py <dir>`, or by hand from
+[manual-checks.md](manual-checks.md) where Python cannot run.
 
 ## Principles
 
@@ -34,7 +36,8 @@ Check a tree with `python3 -I plugins/dna/scripts/validate_layer.py <dir>`.
 | `.agents/tasks/TASK-<epic>-<nn>.md` | ○ delegable unit | Self-contained brief: goal, needs, touches, gate, done-when | owner node | 4 KB |
 | `.agents/handoffs/<epic>.md` | ○ first session split | ONE living file per epic, overwritten each session | `handoff`, `save-state` | 3 KB |
 | `.agents/handoffs/<to\|from>-<node>-<date>-<topic>.md` | ○ cross-node message | Directional note, consumed once, then archived | sender writes, receiver archives | 4 KB |
-| `.agents/plans/`, `workflows/`, `scripts/`, `runs/`, `archive/` | ○ | Plans, procedures, helpers, run evidence, closed material | any | file-level 8 KB; `runs/` and `archive/` exempt, never read whole |
+| `.agents/plans/`, `workflows/`, `scripts/`, `runs/`, `archive/` | ○ | Free-form plan documents a human keeps (the `plan` skill writes epics, not these), procedures, helpers, run evidence, closed material | any | file-level 8 KB; `runs/` and `archive/` exempt, never read whole |
+| `.agents/exports/<yyyy-mm-dd>-<topic>.md` | ○ saved on request | A briefing written for an external chat by `export-context` | `export-context` | 8 KB; keep out of git in sensitive nodes |
 | `.memory/INDEX.md` | ○ standard | One line per memory file and durable asset | whoever adds the file | 6 KB |
 | `.memory/cards/<id>.md` | ○ | Stable facts about a component | owner node | 3 KB |
 | `.memory/decisions/DEC-<nn>-<slug>.md` | ○ | Dated decision with why and what was rejected | owner node | 3 KB |
@@ -45,6 +48,9 @@ Rules for the table:
 - Names: `EPIC-<slug>`, `TASK-<epic>-<nn>` (two digits, then more if needed), `DEC-<nn>-<slug>`,
   `RUN-<yyyymmdd>-<nn>-<tool>` (workspace rule, `~/Code/AGENTS.md` §8). Status values:
   `todo`, `in-progress`, `blocked`, `done`.
+- An id is never reused. A dropped task leaves the table with a dated line under the epic's
+  Decisions. The epic's task table is the source of truth for task status; a task card's status
+  line is a copy.
 - Every file in `.agents/` and `.memory/` starts with `<!-- when: <situation that makes you read this> -->`.
   This is what lets an agent skip a file without opening it.
 - Every durable file is one line in the nearest `.memory/INDEX.md`; if the node has no `.memory/`,
@@ -76,6 +82,11 @@ carry their own layer; the domain itself still follows the same table.
 - Crossing a boundary is a directional handoff file placed in the **receiver's**
   `.agents/handoffs/`, written by the sender, archived by the receiver after acting. The receiver
   never edits the sender's files.
+- A child's own `status.md` outranks the domain's row about it. The domain row carries the date it
+  was read, and a reader who needs the current state opens the child.
+- A generated file has one source. Nobody hand-edits the generated twin of a hand-edited table.
+- A crew seat (a long-lived session, see the `crew` skill) is a session working one node: its work
+  list is the epic table, its open items are `status.md`, its resume file is the living handoff.
 - Dual-use docs (ADRs, README) stay where humans own them; the layer holds a route, not a copy.
 - This contract overrides workspace rule §2 ("plans never go inside a project") for per-node
   `.agents/`. The workspace `AGENTS.md` should be amended to match.
@@ -102,8 +113,11 @@ carry their own layer; the domain itself still follows the same table.
 - Update the state file in the same change that alters the state.
 - Never write secret values or machine-specific paths from `.env` into the layer.
 - Commit only when asked.
-- Adopting a messy tree (`agentize`): show the plan grouped by action, move with `git mv` on a
-  clean tree, write an undo script. Existing human content outranks generated content.
+- Giving a tree its layer (`agentize`, `domain-init`): nothing is lost. Text removed from an
+  existing `AGENTS.md` is first copied verbatim to `.agents/archive/`, and a route labelled "may be
+  stale" points at it. Stray files are left where they are and reported. A node that already has a
+  layer is adopted (marker, index, pointer) without rewriting its content. Existing human content
+  outranks generated content.
 
 ## Hooks
 
@@ -130,10 +144,12 @@ skills are stable. Hooks live in `plugins/dna/hooks/`.
 - **fail:** over a byte budget (tier-0 and state files), missing `AGENTS.md` or `.agents/status.md`,
   missing `when:` header, bad id naming, stray status value, unindexed `.memory/` file, session-start
   set over 12 KB.
-- **warn:** stage outgrown (per the table), consumed `to-`/`from-` handoffs older than 14 days,
-  `archive/` or `runs/` referenced by routes.
+- **warn:** stage outgrown (per the table; the 6 KB `AGENTS.md` signal applies to tiny nodes only),
+  `to-`/`from-` handoffs older than 14 days, legacy status words, a task id that appears in two
+  rows of an epic table, a task card whose status differs from its epic row.
 - `--legacy` downgrades fails to warns for trees that predate the contract.
-Exit code: 0 clean or warnings only, 1 on any fail.
+Exit code: 0 clean or warnings only, 1 on any fail. Where Python cannot run:
+[manual-checks.md](manual-checks.md).
 
 ## Open items
 
